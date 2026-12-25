@@ -54,11 +54,13 @@ Last updated: 2026-12-26
 - Approved: implementation plan (`docs/superpowers/plans/2026-12-26-seatlock-core.md`).
 - Done: Gradle wrapper, Ktor server with `GET /health` (first part of Task 1), on branch
   `build/core`.
-- Next: rest of Task 1 (PostgreSQL in Docker Compose, database health check,
-  Testcontainers, CI).
+- Done: PostgreSQL 16 in Docker Compose (port 5433), database check in `/health`,
+  Testcontainers tests.
+- Next: CI (the rest of Task 1), then Task 2 (schema, jOOQ, transaction helper).
 
 ## Commands
 
+- `docker compose up -d --wait db` starts PostgreSQL.
 - `./gradlew run` starts the server on port 8080 (`PORT` overrides).
 - `./gradlew test` runs the tests.
 
