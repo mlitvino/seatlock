@@ -2,7 +2,8 @@
 
 Last updated: 2026-12-26
 
-Status: nothing below is wired into the project yet. The repository has no code.
+Status: Kotlin 2.5.0, Gradle 9.9.4 (wrapper), Ktor 3.6.3 (Netty), Logback 1.6.10 and
+`kotlin.test` on JUnit are in use. The rest is planned.
 
 | Tool | Role | Why this choice |
 |---|---|---|

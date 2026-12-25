@@ -51,9 +51,17 @@ Last updated: 2026-12-26
 - Done: stack chosen (jOOQ for all database access).
 - Approved: database schema and endpoint list.
 - Approved: design (`docs/superpowers/specs/2026-12-26-seatlock-design.md`).
-- Awaiting review: `docs/superpowers/plans/2026-12-26-seatlock-core.md`.
-- Next: Task 1 of the plan (skeleton, health check, CI).
+- Approved: implementation plan (`docs/superpowers/plans/2026-12-26-seatlock-core.md`).
+- Done: Gradle wrapper, Ktor server with `GET /health` (first part of Task 1), on branch
+  `build/core`.
+- Next: rest of Task 1 (PostgreSQL in Docker Compose, database health check,
+  Testcontainers, CI).
 
 ## Commands
 
-None yet. Add them here once the project skeleton exists.
+- `./gradlew run` starts the server on port 8080 (`PORT` overrides).
+- `./gradlew test` runs the tests.
+
+## Commits
+
+Keep commits small: one logical change each.
