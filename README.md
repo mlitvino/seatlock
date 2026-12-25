@@ -34,6 +34,10 @@ The server reads `DB_URL`, `DB_USER` and `DB_PASSWORD`; the defaults match `comp
 
 Stop the database with `docker compose down`. Data stays in a volume.
 
+## CI
+
+GitHub Actions runs `./gradlew build` on every push and pull request.
+
 ## Test
 
 Tests start their own PostgreSQL with Testcontainers, so Docker must be running.

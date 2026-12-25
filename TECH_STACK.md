@@ -4,7 +4,8 @@ Last updated: 2026-12-26
 
 Status: Kotlin 2.5.0, Gradle 9.9.4 (wrapper), Ktor 3.6.3 (Netty), Logback 1.6.10,
 PostgreSQL 16 (Docker Compose), HikariCP 7.1.0, pgjdbc 42.7.15, Testcontainers 2.0.5 and
-`kotlin.test` on JUnit are in use. The rest is planned.
+`kotlin.test` on JUnit are in use. A GitHub Actions workflow is written but has not run yet.
+The rest is planned.
 
 | Tool | Role | Why this choice |
 |---|---|---|
