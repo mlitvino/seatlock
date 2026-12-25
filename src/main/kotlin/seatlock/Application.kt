@@ -14,6 +14,7 @@ import kotlinx.coroutines.withContext
 fun main() {
     val port = System.getenv("PORT")?.toInt() ?: 8080
     val config = Config.fromEnv()
+    migrate(config)
     embeddedServer(Netty, port = port) { module(config) }.start(wait = true)
 }
 

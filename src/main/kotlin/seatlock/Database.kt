@@ -2,6 +2,7 @@ package seatlock
 
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
+import org.flywaydb.core.Flyway
 import java.sql.SQLException
 import javax.sql.DataSource
 
@@ -16,6 +17,14 @@ fun dataSource(config: Config) = HikariDataSource(
         initializationFailTimeout = -1
     },
 )
+
+/** Applies pending migrations; throws if the database is unreachable. */
+fun migrate(config: Config) {
+    Flyway.configure()
+        .dataSource(config.dbUrl, config.dbUser, config.dbPassword)
+        .load()
+        .migrate()
+}
 
 fun DataSource.isHealthy(): Boolean =
     try {

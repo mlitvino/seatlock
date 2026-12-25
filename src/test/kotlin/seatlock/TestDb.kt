@@ -10,5 +10,5 @@ object TestDb {
         dbUrl = container.jdbcUrl,
         dbUser = container.username,
         dbPassword = container.password,
-    )
+    ).also { migrate(it) }
 }
