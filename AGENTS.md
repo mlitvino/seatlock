@@ -58,7 +58,7 @@ Last updated: 2026-12-26
   `build/core`.
 - Done: PostgreSQL 16 in Docker Compose (port 5433), database check in `/health`,
   Testcontainers tests.
-- Done: GitHub Actions workflow (`.github/workflows/ci.yml`). Not yet run on GitHub.
+- Done: GitHub Actions workflow (`.github/workflows/ci.yml`). First run on `build/core` passed (2026-12-26).
 - Next: Task 2 (schema, jOOQ, transaction helper).
 
 ## Commands
