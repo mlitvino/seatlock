@@ -59,7 +59,10 @@ Last updated: 2026-12-26
 - Done: PostgreSQL 16 in Docker Compose (port 5433), database check in `/health`,
   Testcontainers tests.
 - Done: GitHub Actions workflow (`.github/workflows/ci.yml`). First run on `build/core` passed (2026-12-26).
-- Next: Task 2 (schema, jOOQ, transaction helper).
+- Done: Task 2. Schema migration `V1__init.sql`, jOOQ classes generated into
+  `build/generated-jooq` (package `seatlock.db`), `Tx` helper retrying 40001 and 40P01.
+  Migrations run in `main()` before the server starts.
+- Next: Task 3 (events and seat map).
 
 ## Commands
 

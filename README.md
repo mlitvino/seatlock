@@ -2,12 +2,14 @@
 
 Backend for an event ticket booking service. Goal: no seat is ever sold twice.
 
-Current state: a minimal HTTP server whose health endpoint checks PostgreSQL.
+Current state: database schema, generated jOOQ classes, a transaction helper and a health
+endpoint. No booking API yet.
 
 ## Requirements
 
 - JDK 21. Gradle is downloaded by the wrapper on first run.
-- Docker with Compose.
+- Docker with Compose. The build also needs Docker: it generates jOOQ classes from the
+  migrations using a temporary PostgreSQL container.
 
 ## Run
 
@@ -21,6 +23,7 @@ docker compose up -d --wait db
 ./gradlew run
 ```
 
+The server applies database migrations on startup, so it does not start without the database.
 The server listens on port 8080. Set `PORT` to change it. Stop it with Ctrl+C.
 
 ```bash
@@ -33,6 +36,11 @@ is down.
 The server reads `DB_URL`, `DB_USER` and `DB_PASSWORD`; the defaults match `compose.yaml`.
 
 Stop the database with `docker compose down`. Data stays in a volume.
+
+## Database
+
+Migrations are in `src/main/resources/db/migration`. Tables: `events`, `seats`,
+`reservations`, `reservation_seats`, `tickets`, `payments`, `idempotency_keys`.
 
 ## CI
 
