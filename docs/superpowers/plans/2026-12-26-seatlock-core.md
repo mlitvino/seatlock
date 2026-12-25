@@ -203,7 +203,21 @@ sealed interface HoldResult {
 - [ ] **Step 3:** SERIALIZABLE: plain read and write through `Tx.run(SERIALIZABLE)`; exhausted retries become `Unavailable`.
 - [ ] **Step 4:** Run the tests 20 times in a loop (`--rerun`). Expected: all pass. Docs and commit: `feat: optimistic and serializable strategies`.
 
-### Task 10: Metrics, logging and Docker
+### Task 10: Demo page
+
+**Files:** Create `src/main/resources/static/index.html`, `app.js`, `style.css`, `DemoPageTest.kt`; modify `Application.kt`.
+
+**Interfaces:**
+- Consumes: the events, reservation, purchase and cancel endpoints.
+- Produces: `GET /` serves the page through Ktor `staticResources`. No framework and no build step.
+
+- [ ] **Step 1:** Failing test: `GET /` returns 200 with `text/html`; `GET /app.js` returns 200. Run, expect FAIL.
+- [ ] **Step 2:** Implement: seat map coloured by status, polled every second; select seats or ask for N best; hold, buy and cancel with a countdown; a new `Idempotency-Key` per user action; "Create demo event" button.
+- [ ] **Step 3:** Add "Simulate 100 buyers": 100 parallel reservation requests with distinct customer ids, then show counts of 201, 409 and other statuses.
+- [ ] **Step 4:** Run the tests, expect PASS. Check in a browser: two tabs see each other's holds, and the simulation never gives one seat twice.
+- [ ] **Step 5:** Docs and commit: `feat: demo page`.
+
+### Task 11: Metrics, logging and Docker
 
 **Files:** Create `Metrics.kt`, `Dockerfile`, `MetricsTest.kt`, `logback.xml`; modify `compose.yaml`, `Application.kt`.
 
@@ -214,7 +228,7 @@ sealed interface HoldResult {
 - [ ] **Step 2:** Run, expect FAIL. **Step 3:** Implement; multi-stage Dockerfile; compose `app` service on 8080. **Step 4:** Run, expect PASS, then `docker compose up --build` and `curl` both `/health` and `/metrics`.
 - [ ] **Step 5:** Docs and commit: `feat: metrics, request logging and container image`.
 
-### Task 11: Load test and measurements
+### Task 12: Load test and measurements
 
 **Files:** Create `load/reservations.js`, `load/run.sh`, `docs/measurements.md`, `docs/explain.md`.
 
@@ -224,7 +238,7 @@ sealed interface HoldResult {
 - [ ] **Step 4:** Seed about 1 million seats; capture `EXPLAIN (ANALYZE, BUFFERS)` for the seat map, the free-seat search and the expiry cleanup, with and without each index. Remove or change indexes the plans do not justify.
 - [ ] **Step 5:** Docs and commit: `perf: load test and query plan measurements`.
 
-### Task 12: README
+### Task 13: README
 
 **Files:** Modify `README.md`.
 

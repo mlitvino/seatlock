@@ -160,6 +160,12 @@ holds. Docker Compose runs database and app. GitHub Actions builds and tests on 
 Package layout, DTO shapes, error body format, jOOQ code generation setup, job intervals,
 retry limits.
 
+## Demo page
+
+Added 2026-12-26. One static page served by Ktor, plain HTML and JavaScript: seat map,
+hold, purchase, cancel and a button that simulates 100 buyers. It polls every second. It
+illustrates the backend and is not a product frontend. Built after all three strategies.
+
 ## If time permits
 
 Waiting queue; live seat map over SSE or WebSocket.

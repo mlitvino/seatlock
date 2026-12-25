@@ -37,6 +37,8 @@ Core:
 
 If time permits: waiting queue, real-time seat map (SSE or WebSocket).
 
+Also planned: a small static demo page (plan Task 10).
+
 Out of scope: microservices, Kubernetes, Kafka, a complex frontend.
 
 ## Stack
