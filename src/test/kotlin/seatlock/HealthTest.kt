@@ -9,12 +9,23 @@ import kotlin.test.assertEquals
 
 class HealthTest {
     @Test
-    fun `health returns 200 and OK`() = testApplication {
-        application { module() }
+    fun `health returns 200 when the database answers`() = testApplication {
+        application { module(TestDb.config) }
 
         val response = client.get("/health")
 
         assertEquals(HttpStatusCode.OK, response.status)
         assertEquals("OK", response.bodyAsText())
+    }
+
+    @Test
+    fun `health returns 503 when the database is unreachable`() = testApplication {
+        // Nothing listens on port 1, so the connection is refused.
+        application { module(Config("jdbc:postgresql://localhost:1/none", "nobody", "nothing")) }
+
+        val response = client.get("/health")
+
+        assertEquals(HttpStatusCode.ServiceUnavailable, response.status)
+        assertEquals("DATABASE UNAVAILABLE", response.bodyAsText())
     }
 }
