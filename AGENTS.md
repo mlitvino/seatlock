@@ -54,8 +54,8 @@ Last updated: 2026-12-26
 - Approved: database schema and endpoint list.
 - Approved: design (`docs/superpowers/specs/2026-12-26-seatlock-design.md`).
 - Approved: implementation plan (`docs/superpowers/plans/2026-12-26-seatlock-core.md`).
-- Done: Gradle wrapper, Ktor server with `GET /health` (first part of Task 1), on branch
-  `build/core`.
+- Done: Gradle wrapper, Ktor server with `GET /health` (first part of Task 1), first built
+  on `build/core`, merged into `main` on 2026-12-26.
 - Done: PostgreSQL 16 in Docker Compose (port 5433), database check in `/health`,
   Testcontainers tests.
 - Done: GitHub Actions workflow (`.github/workflows/ci.yml`). First run on `build/core` passed (2026-12-26).
